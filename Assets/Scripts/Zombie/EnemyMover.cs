@@ -38,14 +38,14 @@ public class EnemyMover : MonoBehaviour
         _originalScale = transform.localScale;
     }
 
-    private void FixedUpdate()
+    public void MakeStep()
     {
         float directionX = Mathf.Sign(_target.position.x - transform.position.x);
 
         _rigidBody.linearVelocity = new Vector2(directionX* _speed, _rigidBody.linearVelocity.y);
     }
 
-    private void Update()
+    public void Direct()
     {
         if (Vector2.Distance(transform.position, _target.position) <= _inaccuracy && _isPlayerDetected == false)
         {

@@ -35,7 +35,7 @@ public class PlayerMover : MonoBehaviour
         _inputReader.Jumped -= Jump;
     }
 
-    private void FixedUpdate()
+    public void MakeStep()
     {
         _rigidbody.linearVelocity = new Vector2(_direction.x, _rigidbody.linearVelocity.y);
     }
